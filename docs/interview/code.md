@@ -23,21 +23,36 @@ async def lifespan(app: FastAPI):
     assert_no_duplicate_routes(app)
     yield
 
-
 app = FastAPI(lifespan=lifespan)
 ```
 
 ## Exception vs Validation
 
-When a Validation occurs, does it throw and exceotuon or Error
+```python
+def sum(a: int):
+    return a
+
+def add_value(a: int) -> int:
+    if not isinstance(a, int) or isinstance(a, bool):
+        raise TypeError("Expected an int")
+    return a
+```
+
+When a Validation occurs, does it throw and exception or Error
 - Is it 422 Validation Exception 
 - Or an error even before 422
+
 
 ```shell
 curl -X 'GET' \
   'http://localhost:8001/products/detail/101' \
   -H 'accept: */*'
 ```
+
+With Pydantic, the type hint 
+
+- In Python, type hints are purely informational metadata — not runtime enforcement.
+- FastAPI + Pydantic turn that metadata into runtime enforcement on incoming requests and outgoing responses
 
 
 ```python

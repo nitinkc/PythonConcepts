@@ -41,7 +41,7 @@ def get_product(product_id: int):
 # {product_id} is a path parameter
 #  For 'product_id': Value must be an integer.
 @router.get("/detail/{product_id}")
-def get_product_strict(product_id: int):  # ← type hint does the validation
+def get_product_strict(product_id:int) -> str | dict:  # ← type hint does the validation
     if not product_id.isdigit():
         raise InvalidProductIdException(product_id)
 

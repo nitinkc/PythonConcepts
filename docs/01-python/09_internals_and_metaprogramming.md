@@ -5,9 +5,14 @@ predictable—not merely clever.
 
 ## The data model
 
-Operations delegate to special methods: iteration uses `__iter__`, containment uses `__contains__`, calls use
-`__call__`, and context management uses `__enter__` and `__exit__`. Implement only coherent protocols and obey their
-expected contracts.
+Operations delegate to special methods: 
+
+- iteration uses `__iter__`, 
+- containment uses `__contains__`,
+- calls use __call__`, and 
+- context management uses `__enter__` and `__exit__`. 
+
+Implement only coherent protocols and obey their expected contracts.
 
 ```python { .python-runner title="Data model experiment" }
 class Version:
